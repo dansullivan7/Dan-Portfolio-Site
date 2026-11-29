@@ -1,0 +1,95 @@
+# Dan Sullivan — Portfolio
+
+Live at **[dansully7.com](https://dansully7.com)**. Every time you save a change here, the site rebuilds and goes live by itself in about a minute.
+
+**You never need to touch code to update your content.** Everything you'd want to change is in the `content/` folder.
+
+```
+content/
+├── home/
+│   ├── index.md        ← homepage text: intro, about, experience, skills, contact links
+│   ├── avatar.webp     ← small photo in the header
+│   ├── portrait.webp   ← big photo in About
+│   └── logos/          ← "worked with" logos
+└── projects/
+    ├── hestia/
+    │   ├── index.md    ← the case study text
+    │   ├── cover.webp  ← card image on the homepage
+    │   └── …           ← the rest of the images for this case study
+    ├── quintain-living/
+    └── …
+```
+
+---
+
+## ✏️ Change some text
+
+1. On GitHub, open the file (e.g. `content/home/index.md` or `content/projects/hestia/index.md`).
+2. Click the **pencil icon** (top right of the file).
+3. Make your edit.
+4. Click **Commit changes** → **Commit changes**.
+5. Wait ~1 minute and refresh dansully7.com. Done.
+
+> **Tip:** press the `.` key while looking at the repo on github.com. It opens a full editor in your browser (like a simple VS Code), which is nicer for bigger edits and lets you drag and drop images.
+
+### The bit between the `---` lines
+The top of each file holds the **settings**: title, summary, role and so on. Keep the format `label: value` and keep quotes around text that has a colon (`:`) in it.
+
+### The rest of the file is the case study
+It's written in Markdown, which is just plain text with a few symbols:
+
+| You type | You get |
+|---|---|
+| `## Heading` | A big section heading |
+| `### Label` | A small bold label (e.g. "Context") |
+| `**bold**` | **bold** |
+| `*italic*` | *italic* |
+| `1. item` / `- item` | numbered / bullet list |
+| `![description](./image.webp)` | an image |
+
+**Images side by side:** put two image lines directly under each other with no empty line between them. They'll sit next to each other in a two-column grid. Leave an empty line between them to stack them full width instead.
+
+**Behavioural principle card:** the block where every line starts with `>` becomes the grey card with the illustration.
+
+---
+
+## 🖼️ Add or swap an image
+
+1. Open the project's folder, e.g. `content/projects/hestia/`.
+2. Click **Add file → Upload files**, drag your image in, and commit.
+3. In that project's `index.md`, reference it by its file name: `![What the image shows](./my-new-image.png)`
+
+Any size or format (PNG, JPG, WebP) is fine. The site automatically resizes and compresses images, so you can export straight from Figma at 2×.
+
+To change a **cover**, either upload a new file named `cover.webp` (replacing the old one) or change the `cover:` line to point at your new file.
+
+---
+
+## ➕ Add a new case study
+
+1. Open `content/projects/`, then **Add file → Create new file**.
+2. Name it `new-project-name/index.md`. The folder name becomes the web address: dansully7.com/new-project-name
+3. Copy everything from an existing case study's `index.md`, paste it in, and rewrite.
+4. Upload a `cover` image (and any others) into the same new folder.
+5. Commit.
+
+**Ordering:** the `order:` number controls the position on the homepage (1 = first).
+**Hide without deleting:** add `hidden: true` to the settings.
+
+---
+
+## 🎨 Change colours or fonts
+Colours live at the top of `src/styles/global.css` (look for `--accent: #e2f505;`). Change a hex value and commit. For anything bigger, like layout changes or new sections, ask Claude.
+
+## 😬 Broke something?
+If a change has an error, the site **won't** update. The live site stays exactly as it was, so nothing breaks publicly. You'll see a red ✗ next to your commit on GitHub. Undo your last edit, or ask Claude to fix it.
+
+Every version is saved forever in **History** (the clock icon), so nothing is ever lost.
+
+---
+
+<details>
+<summary>For developers</summary>
+
+Built with [Astro](https://astro.build). `npm install`, `npm run dev`, `npm run build`. Deployed to GitHub Pages by `.github/workflows/deploy.yml`. The content schema is in `src/content.config.ts`.
+</details>

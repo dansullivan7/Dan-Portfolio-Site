@@ -1,0 +1,61 @@
+---
+import '@fontsource-variable/dm-sans';
+import '../styles/global.css';
+import { Image } from 'astro:assets';
+import { getHome } from '../lib';
+
+interface Props { title?: string; description?: string; image?: string }
+const home = await getHome();
+const { title = home.seoTitle, description = home.seoDescription, image } = Astro.props;
+const isHome = Astro.url.pathname === '/';
+const base = isHome ? '' : '/';
+const ogImage = image ? new URL(image, Astro.site).href : undefined;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="icon" href="/favicon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <Image src={home.avatar} alt="" width={80} class="avatar" />
+          <span>{home.name}</span>
+        </a>
+        <nav aria-label="Main">
+          <a href={`${base}#work`}>Work</a>
+          <a href={`${base}#about`}>About</a>
+          <a href={`${base}#experience`} class="hide-sm">Experience</a>
+          <a href={home.bookingLink} class="btn btn-small" target="_blank" rel="noopener">{home.bookingLabel}</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main"><slot /></main>
+
+    <footer class="site-footer" id="contact">
+      <div class="wrap">
+        <h2 class="cta-title">{home.ctaTitle}</h2>
+        {home.ctaText && <p class="cta-text">{home.ctaText}</p>}
+        <div class="cta-actions">
+          <a class="btn" href={home.bookingLink} target="_blank" rel="noopener">{home.bookingLabel} <span aria-hidden="true">↗</span></a>
+          {home.linkedin && <a class="btn btn-ghost-dark" href={home.linkedin} target="_blank" rel="noopener">LinkedIn</a>}
+          {home.email && <a class="btn btn-ghost-dark" href={`mailto:${home.email}`}>{home.email}</a>}
+        </div>
+        <p class="footer-meta">© {new Date().getFullYear()} {home.name}</p>
+      </div>
+    </footer>
+  </body>
+</html>
