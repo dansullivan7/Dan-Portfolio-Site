@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import { Image } from 'astro:assets';
 import { getImage } from 'astro:assets';
 import { render } from 'astro:content';
-import { getProjects } from '../lib';
+import { getProjects, url } from '../lib';
 
 export async function getStaticPaths() {
   const projects = await getProjects();
@@ -24,7 +24,7 @@ const facts = [
 <Base title={`${d.title} — Dan Sullivan`} description={d.summary} image={og.src}>
   <article>
     <header class="case-hero wrap">
-      <a class="back" href="/#work">← All work</a>
+      <a class="back" href={url('#work')}>← All work</a>
       <h1>{d.title}</h1>
       <p class="summary">{d.summary}</p>
       {d.link && <p style="margin-top:24px"><a class="btn btn-ghost" href={d.link} target="_blank" rel="noopener">Visit site <span aria-hidden="true">↗</span></a></p>}
@@ -46,7 +46,7 @@ const facts = [
 
   <section class="wrap next">
     <h2 class="section-title"><span class="num">→</span>Next project</h2>
-    <a class="card" href={`/${next.id}`} style="max-width:600px">
+    <a class="card" href={url(next.id)} style="max-width:600px">
       <div class="card-media"><Image src={next.data.cover} alt={next.data.coverAlt} width={900} /></div>
       <div class="card-body">
         <h3 class="card-title">{next.data.title}</h3>

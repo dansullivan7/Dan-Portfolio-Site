@@ -11,3 +11,6 @@ export const highlight = (s: string) =>
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/\*(.+?)\*/g, '<mark>$1</mark>');
+
+/** Internal link that works both on dansully7.com and on a GitHub preview sub-folder. */
+export const url = (path = '') => `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${path.replace(/^\//, '')}`;
