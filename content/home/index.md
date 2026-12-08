@@ -16,15 +16,15 @@ heroImage: ./hero.webp
 seoTitle: "Dan Sullivan | Senior UX Product Designer Portfolio"
 seoDescription: "I'm Dan, a Senior Product Designer who believes in digging into the 'why' behind the 'what.' My portfolio shows how I transform complex problems into (hopefully) simple solutions, making things a little bit better for people one design at a time."
 
-# Big intro line. Wrap words in *asterisks* to highlight them.
-headline: "I'm Dan ☘️, a senior product designer who digs 🪏 into the *'why'* behind the *'what'*"
-subline: "…and makes things a little bit better for people ❤️"
+# Big intro line. Wrap words in ==double equals== to give them the green highlight.
+headline: "I'm Dan☘️, a senior product designer that digs🪏 into the =='why'== behind the =='what'==*"
+subline: "*(and make things a little bit better for people❤️)"
 
 # Contact links
 bookingLink: "https://calendar.app.google/afB38U6zXK2xUydM6"
 bookingLabel: "Let's talk"
 linkedin: "https://www.linkedin.com/in/dan-sullivan-28859a109/"
-email: ""   # optional, e.g. "hello@dansully7.com"
+email: "dansully7@gmail.com"   # shown as the mail icon; leave "" to hide
 
 # Logo strip ("Worked with")
 logos:

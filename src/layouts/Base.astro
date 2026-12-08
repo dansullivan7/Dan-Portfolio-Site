@@ -31,14 +31,18 @@ const ogImage = image ? new URL(image, Astro.site).href : undefined;
     <header class="site-header">
       <div class="wrap header-inner">
         <a class="brand" href={url()}>
-          <Image src={home.avatar} alt="" width={80} class="avatar" />
+          <span class="avatar-wrap"><Image src={home.avatar} alt="" width={96} class="avatar" /></span>
           <span>{home.name}</span>
         </a>
         <nav aria-label="Main">
-          <a href={`${base}#work`}>Work</a>
-          <a href={`${base}#about`}>About</a>
-          <a href={`${base}#experience`} class="hide-sm">Experience</a>
-          <a href={home.bookingLink} class="btn btn-small" target="_blank" rel="noopener">{home.bookingLabel}</a>
+          {[
+            ['Work', '#work', ''], ['About', '#about', ''], ['Experience', '#experience', 'hide-sm'],
+            ['Skills', '#skills', 'hide-sm'], ['Contact', '#contact', ''],
+          ].map(([label, hash, cls]) => (
+            <a href={`${hash === '#contact' ? '' : base}${hash}`} class:list={['roll', cls]}>
+              <span class="roll-inner"><span>{label}</span><span aria-hidden="true">{label}</span></span>
+            </a>
+          ))}
         </nav>
       </div>
     </header>
