@@ -10,11 +10,13 @@ content/
 │   ├── index.md        ← homepage text: intro, about, experience, skills, contact links
 │   ├── avatar.webp     ← small photo in the header
 │   ├── portrait.webp   ← big photo in About
+│   ├── hero.mp4        ← animation under the intro (+ hero.webp still frame)
 │   └── logos/          ← "worked with" logos
 └── projects/
     ├── hestia/
     │   ├── index.md    ← the case study text
     │   ├── cover.webp  ← card image on the homepage
+    │   ├── cover.mp4   ← optional: makes the cover animated
     │   └── …           ← the rest of the images for this case study
     ├── quintain-living/
     └── …
@@ -62,6 +64,15 @@ It's written in Markdown, which is just plain text with a few symbols:
 Any size or format (PNG, JPG, WebP) is fine. The site automatically resizes and compresses images, so you can export straight from Figma at 2×.
 
 To change a **cover**, either upload a new file named `cover.webp` (replacing the old one) or change the `cover:` line to point at your new file.
+
+### 🎬 Animated covers
+If a project folder contains a file called **`cover.mp4`**, it plays as a silent, looping animated cover on the homepage card and at the top of the case study. The still `cover.webp` shows while it loads, so keep that too, ideally a frame from the same animation.
+
+- **To swap an animation:** upload a new `cover.mp4` to the project folder, replacing the old one.
+- **To use a still image instead:** delete `cover.mp4`.
+- **Tips:** export MP4 (H.264) from Figma, After Effects or Jitter, at about 1280px wide, 4–10 seconds, no sound, ideally under 2MB. GIFs work poorly on the web (huge files, blurry colours), so convert any GIF to MP4 first. Ask Claude if you get stuck.
+
+The big animation under the homepage intro works the same way: `content/home/hero.mp4` (with `hero.webp` as its still frame).
 
 ---
 

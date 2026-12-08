@@ -3,7 +3,8 @@ import Base from '../layouts/Base.astro';
 import { Image } from 'astro:assets';
 import { getImage } from 'astro:assets';
 import { render } from 'astro:content';
-import { getProjects, url } from '../lib';
+import Cover from '../components/Cover.astro';
+import { getProjects, url, projectVideo } from '../lib';
 
 export async function getStaticPaths() {
   const projects = await getProjects();
@@ -32,7 +33,7 @@ const facts = [
         {facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
       </dl>
       <div class="case-cover">
-        <Image src={d.cover} alt={d.coverAlt} widths={[800, 1200, 1800]} sizes="(max-width: 1200px) 100vw, 1120px" loading="eager" />
+        <Cover image={d.cover} alt={d.coverAlt} video={projectVideo(project.id)} widths={[800, 1200, 1800]} sizes="(max-width: 1200px) 100vw, 1120px" eager />
       </div>
       {d.results.length > 0 && (
         <div class="results">
@@ -47,7 +48,7 @@ const facts = [
   <section class="wrap next">
     <h2 class="section-title"><span class="num">→</span>Next project</h2>
     <a class="card" href={url(next.id)} style="max-width:600px">
-      <div class="card-media"><Image src={next.data.cover} alt={next.data.coverAlt} width={900} /></div>
+      <div class="card-media"><Cover image={next.data.cover} alt={next.data.coverAlt} video={projectVideo(next.id)} sizes="600px" /></div>
       <div class="card-body">
         <h3 class="card-title">{next.data.title}</h3>
         <p class="card-summary">{next.data.summary}</p>

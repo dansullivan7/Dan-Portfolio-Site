@@ -14,3 +14,8 @@ export const highlight = (s: string) =>
 
 /** Internal link that works both on dansully7.com and on a GitHub preview sub-folder. */
 export const url = (path = '') => `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${path.replace(/^\//, '')}`;
+
+// Any cover.mp4 / hero.mp4 dropped into a content folder is picked up automatically.
+const videos = import.meta.glob<string>('/content/**/*.mp4', { query: '?url', import: 'default', eager: true });
+export const projectVideo = (id: string) => videos[`/content/projects/${id}/cover.mp4`];
+export const heroVideo = () => videos['/content/home/hero.mp4'];

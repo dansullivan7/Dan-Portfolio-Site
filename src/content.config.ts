@@ -33,6 +33,7 @@ const home = defineCollection({
       role: z.string(),
       avatar: image(),
       portrait: image(),
+      heroImage: image().optional(),
       seoTitle: z.string(),
       seoDescription: z.string(),
       headline: z.string(),

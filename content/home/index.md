@@ -8,6 +8,9 @@ name: "Dan Sullivan"
 role: "Senior Product Designer"
 avatar: ./avatar.webp
 portrait: ./portrait.webp
+# Big animated block under the intro: plays hero.mp4 from this folder (delete it to remove).
+# heroImage is the still frame shown while the video loads.
+heroImage: ./hero.webp
 
 # Page title & description shown in Google and link previews
 seoTitle: "Dan Sullivan | Senior UX Product Designer Portfolio"

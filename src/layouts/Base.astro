@@ -57,5 +57,11 @@ const ogImage = image ? new URL(image, Astro.site).href : undefined;
         <p class="footer-meta">© {new Date().getFullYear()} {home.name}</p>
       </div>
     </footer>
+    <script>
+      // Respect "reduce motion" settings: pause the looping videos.
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.querySelectorAll('video').forEach((v) => { v.removeAttribute('autoplay'); v.pause(); });
+      }
+    </script>
   </body>
 </html>
