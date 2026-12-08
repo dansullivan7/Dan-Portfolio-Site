@@ -1,20 +1,22 @@
 ---
 import Base from '../layouts/Base.astro';
-import { Image } from 'astro:assets';
 import { getImage } from 'astro:assets';
 import { render } from 'astro:content';
 import Cover from '../components/Cover.astro';
-import { getProjects, url, projectVideo } from '../lib';
+import SectionTitle from '../components/SectionTitle.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { getProjects, projectVideo } from '../lib';
 
 export async function getStaticPaths() {
   const projects = await getProjects();
+  const n = projects.length;
   return projects.map((p, i) => ({
     params: { slug: p.id },
-    props: { project: p, next: projects[(i + 1) % projects.length] },
+    props: { project: p, index: i, more: [projects[(i - 1 + n) % n], projects[(i + 1) % n]] },
   }));
 }
 
-const { project, next } = Astro.props;
+const { project, index, more } = Astro.props;
 const d = project.data;
 const { Content } = await render(project);
 const og = await getImage({ src: d.cover, width: 1200 });
@@ -22,38 +24,34 @@ const facts = [
   ['Industry', d.industry], ['Duration', d.duration], ['My role', d.role], ['Method', d.method],
 ].filter(([, v]) => v);
 ---
-<Base title={`${d.title} — Dan Sullivan`} description={d.summary} image={og.src}>
-  <article>
-    <header class="case-hero wrap">
-      <a class="back" href={url('#work')}>← All work</a>
-      <h1>{d.title}</h1>
-      <p class="summary">{d.summary}</p>
-      {d.link && <p style="margin-top:24px"><a class="btn btn-ghost" href={d.link} target="_blank" rel="noopener">Visit site <span aria-hidden="true">↗</span></a></p>}
-      <dl class="facts">
-        {facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
-      </dl>
-      <div class="case-cover">
-        <Cover image={d.cover} alt={d.coverAlt} video={projectVideo(project.id)} widths={[800, 1200, 1800]} sizes="(max-width: 1200px) 100vw, 1120px" eager />
-      </div>
-      {d.results.length > 0 && (
-        <div class="results">
-          {d.results.map((r) => <div class="result"><strong>{r.value}</strong><span>{r.label}</span></div>)}
-        </div>
+<Base title={`${d.title} | Dan Sullivan`} description={d.summary} image={og.src}>
+  <article class="case" style={`--project:${d.color}`}>
+    <header class="wrap case-head">
+      <h1 class="section-title load-in"><span class="num">{String(index + 1).padStart(2, '0')}</span><span>{d.title}</span></h1>
+      <p class="case-summary load-in">{d.summary}</p>
+      {d.link && (
+        <a class="btn-outline load-in" href={d.link} target="_blank" rel="noopener">Visit Link
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
       )}
+      <hr class="divider load-in" />
     </header>
 
-    <div class="wrap"><div class="prose"><Content /></div></div>
+    <div class="wrap case-body">
+      <ul class="facts load-in">
+        {facts.map(([k, v]) => <li class="fact"><strong>{k}:</strong> {v}</li>)}
+      </ul>
+      <div class="case-cover load-in-late">
+        <Cover image={d.cover} alt={d.coverAlt} video={projectVideo(project.id)} widths={[600, 1200]} sizes="(max-width: 809px) 100vw, 586px" eager />
+      </div>
+      <Content />
+    </div>
   </article>
 
-  <section class="wrap next">
-    <h2 class="section-title"><span class="num">→</span>Next project</h2>
-    <a class="card" href={url(next.id)} style="max-width:600px">
-      <div class="card-media"><Cover image={next.data.cover} alt={next.data.coverAlt} video={projectVideo(next.id)} sizes="600px" /></div>
-      <div class="card-body">
-        <h3 class="card-title">{next.data.title}</h3>
-        <p class="card-summary">{next.data.summary}</p>
-        <span class="card-arrow" aria-hidden="true">→</span>
-      </div>
-    </a>
+  <section class="wrap section">
+    <SectionTitle num="02">More Projects</SectionTitle>
+    <div class="work-grid">
+      {more.map((p) => <ProjectCard project={p} />)}
+    </div>
   </section>
 </Base>

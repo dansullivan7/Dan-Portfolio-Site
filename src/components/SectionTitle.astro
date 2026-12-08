@@ -1,0 +1,5 @@
+---
+interface Props { num: string; id?: string }
+const { num, id } = Astro.props;
+---
+<h2 class="section-title reveal" id={id}><span class="num">{num}</span><span><slot /></span></h2>

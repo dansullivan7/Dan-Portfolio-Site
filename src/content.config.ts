@@ -21,7 +21,7 @@ const projects = defineCollection({
       link: z.string().optional().default(''),
       cover: image(),
       coverAlt: z.string().default(''),
-      results: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
+      color: z.string().default('#e2f505'),
     }),
 });
 
@@ -39,11 +39,11 @@ const home = defineCollection({
       headline: z.string(),
       subline: z.string().default(''),
       bookingLink: z.string(),
-      bookingLabel: z.string().default("Let's talk"),
+      bookingLabel: z.string().default("Let's Talk"),
       linkedin: z.string().default(''),
       email: z.string().default(''),
       logos: z.array(z.object({ image: image(), name: z.string() })).default([]),
-      about: z.array(z.string()).default([]),
+      about: z.string().default(''),
       approach: z.array(z.string()).default([]),
       experience: z
         .array(
@@ -59,7 +59,6 @@ const home = defineCollection({
         .default([]),
       skills: z.array(z.object({ title: z.string(), description: z.string() })).default([]),
       ctaTitle: z.string(),
-      ctaText: z.string().default(''),
     }),
 });
 

@@ -2,35 +2,30 @@
 import Base from '../layouts/Base.astro';
 import { Image } from 'astro:assets';
 import Cover from '../components/Cover.astro';
-import { getHome, getProjects, highlight, url, projectVideo, heroVideo } from '../lib';
+import Avatar from '../components/Avatar.astro';
+import Button from '../components/Button.astro';
+import Socials from '../components/Socials.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { getHome, getProjects, highlight, heroVideo } from '../lib';
 
 const home = await getHome();
 const projects = await getProjects();
 const pad = (n: number) => String(n).padStart(2, '0');
+const aboutWords = home.about.split(/\s+/).filter(Boolean);
 ---
 <Base>
   <section class="hero wrap">
-    <h1 set:html={highlight(home.headline)} />
-    {home.subline && <p class="subline">{home.subline}</p>}
-    <div class="hero-actions">
-      <div class="icon-links">
-        {home.linkedin && (
-          <a class="icon-btn" href={home.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn">
-            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M20.45 2H3.55C2.7 2 2 2.7 2 3.55v16.9C2 21.3 2.7 22 3.55 22h16.9c.85 0 1.55-.7 1.55-1.55V3.55C22 2.7 21.3 2 20.45 2ZM8 19H5V9.5h3V19ZM6.5 8.2a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5ZM19 19h-3v-4.6c0-1.1-.02-2.5-1.53-2.5-1.53 0-1.77 1.2-1.77 2.42V19h-3V9.5h2.88v1.3h.04c.4-.76 1.38-1.56 2.84-1.56 3.04 0 3.6 2 3.6 4.6V19Z"/></svg>
-          </a>
-        )}
-        {home.email && (
-          <a class="icon-btn" href={`mailto:${home.email}`} aria-label={`Email ${home.name}`}>
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg>
-          </a>
-        )}
-      </div>
-      <a class="btn btn-lg" href={home.bookingLink} target="_blank" rel="noopener">{home.bookingLabel} <span aria-hidden="true">↗</span></a>
+    <h1 class="load-in" set:html={highlight(home.headline)} />
+    {home.subline && <p class="subline load-in">{home.subline}</p>}
+    <div class="hero-actions load-in">
+      <Socials />
+      <Button href={home.bookingLink} label={home.bookingLabel} />
     </div>
   </section>
 
   {heroVideo() && (
-    <div class="wrap hero-media">
+    <div class="hero-media load-in-late">
       <Cover image={home.heroImage ?? home.portrait} alt="Animated showcase of recent project screens" video={heroVideo()} eager />
     </div>
   )}
@@ -39,69 +34,76 @@ const pad = (n: number) => String(n).padStart(2, '0');
     <div class="logos" aria-label="Companies I've worked with">
       <div class="logos-track">
         {[...home.logos, ...home.logos].map((l, i) => (
-          <Image src={l.image} alt={i < home.logos.length ? l.name : ''} aria-hidden={i >= home.logos.length ? 'true' : undefined} height={68} />
+          <Image src={l.image} alt={i < home.logos.length ? l.name : ''} aria-hidden={i >= home.logos.length ? 'true' : undefined} height={112} />
         ))}
       </div>
     </div>
   )}
 
-  <section id="work" class="wrap">
-    <h2 class="section-title"><span class="num">01</span>Featured work</h2>
+  <section class="wrap section" id="work">
+    <SectionTitle num="01">Featured Work</SectionTitle>
     <div class="work-grid">
-      {projects.map((p, i) => (
-        <a class="card" href={url(p.id)}>
-          <div class="card-media">
-            <Cover image={p.data.cover} alt={p.data.coverAlt} video={projectVideo(p.id)} sizes="(max-width: 760px) 100vw, 600px" eager={i < 2} />
-            {p.data.method && <span class="card-tag">{p.data.method}</span>}
-          </div>
-          <div class="card-body">
-            <h3 class="card-title">{p.data.title}</h3>
-            <p class="card-summary">{p.data.summary}</p>
-            <span class="card-arrow" aria-hidden="true">→</span>
-          </div>
-        </a>
-      ))}
+      {projects.map((p, i) => <ProjectCard project={p} eager={i < 2} />)}
     </div>
   </section>
 
-  <section id="about" class="wrap about">
-    <h2 class="section-title"><span class="num">02</span>About me</h2>
-    <div class="about-grid">
-      <div class="about-photo"><Image src={home.portrait} alt={`Portrait of ${home.name}`} widths={[500, 900]} sizes="(max-width: 860px) 100vw, 460px" /></div>
-      <div>
-        <div class="about-lead">{home.about.map((t) => <p>{t}</p>)}</div>
+  <section class="wrap section about" id="about">
+    <SectionTitle num="02">About Me</SectionTitle>
+    <div class="about-intro reveal">
+      <div class="person">
+        <Avatar size={78} />
+        <div><p class="person-name">{home.name}</p><p class="person-role">{home.role}</p></div>
+      </div>
+      <p class="about-lead scroll-reveal">{aboutWords.map((w) => <><span class="w">{w}</span>{' '}</>)}</p>
+    </div>
+    <hr class="divider reveal" />
+    <div class="approach">
+      <div class="approach-photo reveal"><Image src={home.portrait} alt={`Portrait of ${home.name}`} widths={[600, 1200]} sizes="(max-width: 809px) 100vw, 586px" /></div>
+      <div class="approach-text reveal">
         <h3>My design approach</h3>
         {home.approach.map((t) => <p>{t}</p>)}
+        <Button href={home.bookingLink} label={home.bookingLabel} />
       </div>
     </div>
   </section>
 
-  <section id="experience" class="wrap">
-    <h2 class="section-title"><span class="num">03</span>Experience</h2>
-    <div>
+  <section class="wrap section" id="experience">
+    <SectionTitle num="03">My Experience</SectionTitle>
+    <div class="jobs">
       {home.experience.map((j) => (
-        <article class="job">
-          <div>
-            {j.logo && <Image src={j.logo} alt={j.company} height={48} class="job-logo" />}
-            <h3>{j.title}</h3>
-            {j.company && !j.logo && <p class="company">{j.company}</p>}
-            <p class="dates">{j.dates}</p>
+        <article class="job reveal">
+          {j.logo && <Image src={j.logo} alt={j.company} height={64} class="job-logo" />}
+          <div class="job-head">
+            <h3>{j.title}{j.company && !j.logo && <span class="job-company"> · {j.company}</span>}</h3>
+            <p class="job-dates">{j.dates}</p>
           </div>
-          <div>
-            <p>{j.description}</p>
-            <div class="tags">{j.tags.map((t) => <span class="pill">{t}</span>)}</div>
-          </div>
+          <p class="job-desc">{j.description}</p>
+          <div class="tags">{j.tags.map((t) => <span class="pill">{t}</span>)}</div>
         </article>
       ))}
     </div>
   </section>
 
-  <section id="skills" class="wrap">
-    <h2 class="section-title"><span class="num">04</span>Skills</h2>
-    <div class="skills">
-      {home.skills.map((s, i) => (
-        <div class="skill"><span class="n">{pad(i + 1)}</span><h3>{s.title}</h3><p>{s.description}</p></div>
-      ))}
+  <section class="wrap section" id="skills">
+    <SectionTitle num="04">Skills</SectionTitle>
+    <div class="carousel reveal">
+      <div class="carousel-track">
+        {home.skills.map((s, i) => (
+          <div class="skill">
+            <span class="skill-num">{pad(i + 1)}</span>
+            <div>
+              <h3>{s.title}</h3>
+              <p>{s.description}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+      <button class="car-btn car-prev" aria-label="Previous skills" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>
+      </button>
+      <button class="car-btn car-next" aria-label="Next skills">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+      </button>
     </div>
   </section>
 </Base>

@@ -22,7 +22,7 @@ subline: "*(and make things a little bit better for people❤️)"
 
 # Contact links
 bookingLink: "https://calendar.app.google/afB38U6zXK2xUydM6"
-bookingLabel: "Let's talk"
+bookingLabel: "Let's Talk"
 linkedin: "https://www.linkedin.com/in/dan-sullivan-28859a109/"
 email: "dansully7@gmail.com"   # shown as the mail icon; leave "" to hide
 
@@ -35,12 +35,10 @@ logos:
   - { image: ./logos/jpmorgan.png, name: "J.P. Morgan" }
   - { image: ./logos/uk-power-networks.png, name: "UK Power Networks" }
 
-# About section
-about:
-  - "I'm a senior product designer with a major focus on behavioural design and the impact it can have on businesses."
-  - "Over the years, I've worked in both large consultancy and fast-paced design agency environments, bringing strategic thinking and expert delivery to every project."
+# About section — the big paragraph fills in from grey to black as people scroll
+about: "I am a senior product designer with a major focus on behavioural design and the impact it can have on businesses. Over the years, I’ve worked in both large consultancy and fast-paced design agency environments to bring both strategic thinking and expert delivery to every project."
 approach:
-  - "As a designer, I'm on a mission to build digital experiences that are both straightforward and enjoyable to use. I believe a deep focus on usability and empathy, not just aesthetics, is what drives a great product."
+  - "As a designer, I am on a mission to build digital experiences that are both straightforward and enjoyable to use. I believe a deep focus on usability and empathy, not just aesthetics, is what drives a great product."
   - "I've honed my skills in using rapid research and robust design systems to bring clarity to chaos, creating solutions that just make sense to the user."
   - "My portfolio is a window into my process, showing how I tackle complex problems and deliver results that people love."
 
@@ -82,7 +80,6 @@ skills:
   - title: "Design Thinking"
     description: "Applying a human-centred, iterative process to creatively solve complex problems and innovate."
 
-# Closing call to action
-ctaTitle: "Let's bring your vision to life."
-ctaText: "I'm here to help you create something exceptional together."
+# Closing call to action (bottom of every page)
+ctaTitle: "Let's bring your vision to life — I’m here to help you create something exceptional together!"
 ---

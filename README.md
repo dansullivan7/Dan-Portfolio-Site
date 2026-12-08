@@ -44,14 +44,23 @@ It's written in Markdown, which is just plain text with a few symbols:
 |---|---|
 | `## Heading` | A big section heading |
 | `### Label` | A small bold label (e.g. "Context") |
+| `---` | Start a new row (see below) |
 | `**bold**` | **bold** |
 | `*italic*` | *italic* |
 | `1. item` / `- item` | numbered / bullet list |
 | `![description](./image.webp)` | an image |
 
-**Images side by side:** put two image lines directly under each other with no empty line between them. They'll sit next to each other in a two-column grid. Leave an empty line between them to stack them full width instead.
+### How a case study page is laid out
+The page is built in **rows**. A line with just `---` on it starts a new row.
 
-**Behavioural principle card:** the block where every line starts with `>` becomes the grey card with the illustration.
+- **A row with text and images** puts them side by side. Whichever comes first in the file goes on the left: images first means images on the left, text first means images on the right.
+- **A row with only images** shows them in a grid, two across.
+- **A row that's only a `>` quote** becomes the coloured principle banner (illustration, name, definition).
+- **The first row** (the Overview) always sits next to the cover animation, with the Industry / Duration / Role / Method pills above it.
+
+On phones, everything stacks into one column automatically.
+
+**Project colour:** the `color:` setting (e.g. `"#5e96d8"`) sets the label colour on the homepage card and the principle banner colour.
 
 ---
 

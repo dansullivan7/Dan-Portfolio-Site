@@ -1,0 +1,22 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Cover from './Cover.astro';
+import { url, projectVideo } from '../lib';
+interface Props { project: CollectionEntry<'projects'>; eager?: boolean }
+const { project: p, eager = false } = Astro.props;
+// Dark label text on light colours, white on dark ones
+const hex = p.data.color.replace('#', '');
+const [r, g, b] = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16));
+const light = (r * 299 + g * 587 + b * 114) / 1000 > 150;
+---
+<a class="card reveal" href={url(p.id)}>
+  <div class="card-media">
+    <Cover image={p.data.cover} alt={p.data.coverAlt} video={projectVideo(p.id)} sizes="(max-width: 809px) 100vw, 600px" eager={eager} />
+    <span class="card-tag" style={`background:${p.data.color};color:${light ? 'rgba(0,0,0,.75)' : 'rgba(255,255,255,.9)'}`}>{p.data.title}</span>
+  </div>
+  {p.data.method && <p class="card-method">{p.data.method}</p>}
+  <div class="card-title">
+    <h3>{p.data.summary}</h3>
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+  </div>
+</a>
